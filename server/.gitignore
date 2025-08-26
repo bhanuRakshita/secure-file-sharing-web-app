@@ -1,0 +1,7 @@
+node modules
+.env
+server/prisma/dev.db
+dist
+
+
+/generated/prisma
