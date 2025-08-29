@@ -1,35 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import { login } from './api';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [email, setEmail] = useState('me@example.com');
+  const [password, setPassword] = useState('Passw0rd!');
+  const [msg, setMsg] = useState('');
+
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    const { token, error } = await login(email, password);
+    if (error) return setMsg(error);
+    setMsg('Logged in');
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div style={{maxWidth:420, margin:'3rem auto', fontFamily:'sans-serif'}}>
+      <h1>Secure Files — Login</h1>
+      <form onSubmit={handleLogin}>
+        <input placeholder="email" value={email} onChange={e=>setEmail(e.target.value)} />
+        <input placeholder="password" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
+        <button type="submit">Login</button>
+      </form>
+      <p>{msg}</p>
+    </div>
+  );
 }
-
-export default App
